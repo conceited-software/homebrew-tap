@@ -1,0 +1,35 @@
+name: Bump the Features cask
+
+# The download host keeps only the newest ZIPs, so the cask follows the Sparkle feed within hours of a
+# release. Nothing else runs here: no secrets beyond this repository's own token.
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Point the cask at the newest build
+        run: python3 scripts/bump_cask.py
+      - name: Check the cask's style
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew style Casks/features.rb
+      - name: Commit a new version
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Features $(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/features.rb)"
+          git push
