@@ -1,6 +1,6 @@
 cask "features" do
-  version "0.1.0,2405"
-  sha256 "6f6f0cbfc404f176dce068b06b283af55f2cb1f4efbf3d0a609584e930a1a384"
+  version "1.0,2461"
+  sha256 "e4f3802a87c6d465704f4e2b6b7045d667a4e44c3b8106e99e53e550824aeb72"
 
   url "https://downloads.getfeatures.app/Features-#{version.csv.second}.zip"
   name "Features"
